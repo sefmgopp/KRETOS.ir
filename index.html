@@ -1,69 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-    <title>WebKitty</title>
+    <title>سيف تعاون مع كريتوس يوسف - PS4 Host</title>
     <meta name="description"
         content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.70 - 14.02." />
     <meta name="author" content="ArabPixel">
     <meta name="keywords"
         content="PS4, PlayStation 4, webkit exploit, jailbreak, psfree lapse, cssfontface, WebKitty, PSFree Enhanced, cssfontface, lapse, netctrl, slopkit, relapse">
 
-
     <!-- Facebook / Discord / WhatsApp -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="WebKitty">
+    <meta property="og:title" content="سيف تعاون مع كريتوس يوسف">
     <meta property="og:description"
         content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.70 - 14.02.">
-    <meta property="og:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
-    <meta property="og:url" content="http://webkitty.arabpixel.net">
+    <meta property="og:image" content="./logo.png">
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="WebKitty">
+    <meta name="twitter:title" content="سيف تعاون مع كريتوس يوسف">
     <meta name="twitter:description"
         content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.70 - 14.02.">
-    <meta name="twitter:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
-    <link rel="icon" href="./includes/assets/icons/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" id="main-stylesheet" href="">
-    <link rel="stylesheet" id="color-stylesheet" href="">
+    <meta name="twitter:image" content="./logo.png">
+
+    <link rel="icon" href="./logo.png" type="image/png">
+    <link rel="stylesheet" id="main-stylesheet" href="./includes/css/layouts/index.css">
+    <link rel="stylesheet" id="color-stylesheet" href="./includes/css/colors/default.css">
+
     <script>
         // Prevent "Theme Flash" by applying the href before the body renders
         var savedTheme = localStorage.getItem('theme') || "index";
         var savedColor = localStorage.getItem('color') || "default";
-        if (savedTheme) {
-            document.getElementById('main-stylesheet').setAttribute('href', './includes/css/layouts/' + savedTheme + '.css');
-        }
-        if (savedColor) {
-            document.getElementById('color-stylesheet').setAttribute('href', './includes/css/colors/' + savedColor + '.css');
-        }
-        var rtlLangs = ["ar", "fa"];
-        if (rtlLangs.indexOf(localStorage.getItem('language')) !== -1)
-            document.dir = "rtl";
-        else
-            document.dir = "ltr";
+        var mainSheet = document.getElementById('main-stylesheet');
+        var colorSheet = document.getElementById('color-stylesheet');
 
-        // redirect to http request
-        var goToHttps = localStorage.getItem("dontHTTPS") != "1";
-        var isThisPS4 = navigator.userAgent.indexOf("PlayStation 4") !== -1;
-        var isLocalServer = /^(127\.|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.)/.test(window.location.hostname);
-        var isCurrentHTTPS = window.location.protocol === 'https:';
-        if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS) {
-            if (confirm("You are currently using HTTPS, which prevents loading payloads through a local bin/elf loader servers, switch to http instead? (recommended)")) {
-                window.abortLoading = true;
-                window.location.href = "http://webkitty.arabpixel.net";
-            } else {
-                localStorage.setItem("dontHTTPS", "1");
-            }
+        if (savedTheme && mainSheet) {
+            mainSheet.setAttribute('href', './includes/css/layouts/' + savedTheme + '.css');
+        }
+        if (savedColor && colorSheet) {
+            colorSheet.setAttribute('href', './includes/css/colors/' + savedColor + '.css');
+        }
+
+        var savedLang = localStorage.getItem('language');
+        var rtlLangs = ["ar", "fa"];
+        if (!savedLang || rtlLangs.indexOf(savedLang) !== -1) {
+            document.dir = "rtl";
+        } else {
+            document.dir = "ltr";
         }
     </script>
+
     <style>
         html,
         body {
             background: radial-gradient(circle at 50% 24%, rgba(220, 38, 38, 0.34) 0%, rgba(127, 29, 29, 0.18) 34%, #090506 78%) !important;
             min-height: 100vh;
+            overflow-x: hidden;
         }
 
         .red-screen-glow {
@@ -83,7 +77,7 @@
             border-radius: 0;
             object-fit: cover;
             z-index: 0;
-            opacity: 0.12;
+            opacity: 0.15;
             pointer-events: none;
         }
 
@@ -95,9 +89,11 @@
             object-fit: cover;
             border: 2px solid #ef4444;
             box-shadow: 0 0 18px rgba(239, 68, 68, 0.65);
-            z-index: 20;
-            display: block;
-            margin: 12px auto 6px;
+            z-index: 30;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            margin: 14px auto 6px;
         }
 
         .collab-title {
@@ -105,9 +101,12 @@
             text-align: center;
             font-size: 20px;
             font-weight: bold;
-            margin: 6px auto 10px;
-            z-index: 25;
+            margin: 6px auto 12px;
+            z-index: 30;
             position: relative;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
             text-shadow: 0 0 14px rgba(239, 68, 68, 0.7);
         }
 
@@ -119,6 +118,8 @@
             min-height: auto !important;
             padding-top: 12px !important;
             padding-bottom: 48px !important;
+            opacity: 1 !important;
+            visibility: visible !important;
         }
 
         #exploitContainer {
@@ -164,13 +165,13 @@
 </head>
 
 <body class="bg-gray-900 text-white">
-    <img src="logo.png" alt="Logo Back" class="circle-back">
+    <img src="./logo.png" alt="Logo Back" class="circle-back">
     <div class="red-screen-glow"></div>
-    <img src="logo.png" alt="Logo Front" class="circle-front">
+    <img src="./logo.png" alt="Logo Front" class="circle-front">
     <div class="collab-title">سيف تعاون مع كريتوس يوسف</div>
+
     <main class="mainContainer">
-        <section id="initial-screen" class="relative flex flex-col items-center justify-center min-h-screen p-6 transition-opacity duration-700
-            opacity-100">
+        <section id="initial-screen" class="relative flex flex-col items-center justify-center min-h-screen p-6 transition-opacity duration-700 opacity-100">
             <!-- Header Buttons -->
             <header class="absolute top-6 left-6 flex space-x-3 rtl:space-x-reverse z-10">
                 <div>
@@ -182,7 +183,7 @@
                             <path
                                 d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z" />
                             <path
-                                d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z" />
+                                d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z" />
                         </svg>
                     </button>
                     <button onclick="aboutPopup()"
@@ -228,6 +229,7 @@
                     </svg>
                 </div>
             </button>
+
             <h3 class="text-white/70 text-lg mt-4" id="click-to-start-text"></h3>
             <button onclick="clearInterval(autoJbInterval);"
                 class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
@@ -239,12 +241,6 @@
                 <p id="PS4FW" class="text-white/70 text-lg mt-4">-</p>
                 <p id="exploitChainLabel" class="text-white/70 text-lg mb-4">-</p>
             </div>
-            <a class="hidden secondHostBtn bg-red-600 hover:bg-red-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
-                href="http://webkitty.arabpixel.net/" style="text-decoration: none;">
-                <button
-                    class="bg-red-600 hover:bg-red-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
-                    payloads using a PayLoader - External link</button>
-            </a>
 
             <!-- Jailbreak flavor options -->
             <div id="choosejb-initial" class="bg-gray-800 p-6 rounded-lg shadow-xl text-center">
@@ -395,7 +391,6 @@
                                 <option value="4.71">4.71</option>
                                 <option value="4.72">4.72</option>
                                 <option value="4.73">4.73</option>
-                                <option value="4.71">4.71</option>
                                 <option value="4.74">4.74</option>
                                 <option value="5.00">5.00</option>
                                 <option value="5.01">5.01</option>
@@ -525,18 +520,10 @@
                             </div>
                         </div>
                     </div>
-                    <a hidden
-                        class="secondHostBtn w-full bg-red-600 hover:bg-red-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
-                        href="http://webkitty.arabpixel.net/" style="text-decoration: none;">
-                        <button
-                            class="w-full bg-red-600 hover:bg-red-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
-                            payloads using a payload loader - External link</button>
-                    </a>
                 </div>
             </div>
         </section>
     </main>
-
 
     <!-- Popups -->
     <div class="fixed inset-0 bg-black/50 z-50 flex backdrop-blur-sm items-center justify-center p-4 hidden"
@@ -606,7 +593,6 @@
         <div id="settings-popup"
             class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
             <h2 class="text-2xl font-bold mb-4">WebKitty settings</h2>
-            <!-- Choose GoldHEN version -->
             <div id="chooseGoldHEN" class="mb-4">
                 <h3 class="text-lg font-semibold mb-2" id="ghVer">GoldHEN Versions</h3>
                 <div class="radio-group space-y-2">
@@ -618,28 +604,23 @@
                     <details>
                         <summary>Other versions</summary>
                         <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.13"
-                                onchange="setGoldHENVer(this.value);">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.13" onchange="setGoldHENVer(this.value);">
                             <p>GoldHEN v2.4b18.13</p>
                         </label>
                         <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.12"
-                                onchange="setGoldHENVer(this.value);">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.12" onchange="setGoldHENVer(this.value);">
                             <p>GoldHEN v2.4b18.12</p>
                         </label>
                         <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.10"
-                                onchange="setGoldHENVer(this.value);">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.10" onchange="setGoldHENVer(this.value);">
                             <p>GoldHEN v2.4b18.10</p>
                         </label>
                         <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.9"
-                                onchange="setGoldHENVer(this.value);">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.9" onchange="setGoldHENVer(this.value);">
                             <p>GoldHEN v2.4b18.9</p>
                         </label>
                         <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.8"
-                                onchange="setGoldHENVer(this.value);">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.8" onchange="setGoldHENVer(this.value);">
                             <p>GoldHEN v2.4b18.8</p>
                         </label>
                     </details>
@@ -711,7 +692,6 @@
                         <input type="checkbox" id="autoJb" onclick="setAutoJb(this.checked)">
                         <p id="autoJbText">Auto Jailbreak</p>
                     </label>
-                    
                     <div id="autoJbTimer">
                         <button class="bg-red-600 hover:bg-red-700 p-2 rounded font-semibold transition-colors"
                             onclick="changeAutoJbTimer('+')" aria-label="Increase delay">+</button>
@@ -753,59 +733,47 @@
         id="theme-popup-overlay">
         <div id="theme-popup" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
             <h2 class="text-2xl font-bold mb-4">Customization Settings</h2>
-            <!-- Language chooser -->
             <div id="chooselang" class="mb-6">
                 <h3 class="text-lg font-semibold mb-2">Language</h3>
                 <div class="radio-group space-y-2 flex flex-wrap">
-                    <!-- Language options -->
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="en" class="ml-2"
-                            onchange="saveLanguage(this.value);">
+                        <input type="radio" name="language" value="en" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>English</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="fa" class="ml-2"
-                            onchange="saveLanguage(this.value);">
+                        <input type="radio" name="language" value="fa" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>فارسی</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="ar" class="ml-2"
-                            onchange="saveLanguage(this.value); ">
+                        <input type="radio" name="language" value="ar" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>العربية</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="ru" class="ml-2"
-                            onchange="saveLanguage(this.value); ">
+                        <input type="radio" name="language" value="ru" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>Русский</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="es" class="ml-2"
-                            onchange="saveLanguage(this.value);">
+                        <input type="radio" name="language" value="es" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>Espa&ntilde;ol</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="tr" class="ml-2"
-                            onchange="saveLanguage(this.value);">
+                        <input type="radio" name="language" value="tr" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>T&uuml;rk&ccedil;e</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="de" class="ml-2"
-                            onchange="saveLanguage(this.value);">
+                        <input type="radio" name="language" value="de" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>Deutsch</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="zh-cn" class="ml-2"
-                            onchange="saveLanguage(this.value);">
+                        <input type="radio" name="language" value="zh-cn" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>简体中文</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="pt-br" class="ml-2"
-                            onchange="saveLanguage(this.value);">
+                        <input type="radio" name="language" value="pt-br" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>Português (Brasil)</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="az" class="ml-2"
-                            onchange="saveLanguage(this.value);">
+                        <input type="radio" name="language" value="az" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>Azərbaycan</p>
                     </label>
                 </div>
@@ -822,7 +790,6 @@
                         <p id="compactTheme">Compact</p>
                     </label>
                 </div>
-                <!-- Color  -->
                 <h3 class="text-lg font-semibold mb-2" id="themeWord">Theme</h3>
                 <div class="radio-group space-y-2 flex flex-wrap" id="colors">
                     <label class="flex items-center text-white/80">
@@ -905,7 +872,6 @@
             return true;
         };
 
-        // Catch unhandled promise rejections
         window.addEventListener('unhandledrejection', function (event) {
             var reason = event.reason;
             var msg = reason instanceof Error
@@ -922,8 +888,6 @@
         window.exploitsetup672_result = 0;
 
         var jailbreakNow = sessionStorage.getItem("jailbreakNow") != null;
-        // Load 6.7x entrypoint if needed conditionally
-        // This MUST run before DOMContentLoaded for the exploit timing to work.
         if (isPS4 && is67x && jailbreakNow) {
             try {
                 var xhr = new XMLHttpRequest();
@@ -933,7 +897,6 @@
                     eval.call(top.window, xhr.responseText);
                 }
             } catch (e) {
-                // Non-breaking. the entrypoint check in badHoistJailbreak() will handle failure
                 console.error("Early entrypoint hook failed: " + e.message);
             }
         }
@@ -944,7 +907,6 @@
     <script src="./includes/js/utilities.js"></script>
     <script src="./includes/js/HENs.js"></script>
     <script src="./includes/js/checkFw.js"></script>
-    <!-- Choose jailbreak.js or jailbreak-legacy.js for older browsers, generated with Babel -->
     <script id="main-logic-loader">
         (function () {
             var isModern = 'noModule' in document.createElement('script');
